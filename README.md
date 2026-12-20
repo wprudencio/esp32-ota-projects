@@ -1,0 +1,90 @@
+# esp32-ota-projects
+
+Public OTA firmware feed for my ESP32 projects. Devices download release
+binaries and manifests from this repository over HTTPS, so it is public by
+design.
+
+**Nothing sensitive lives here.** No Wi-Fi credentials, tokens, private keys,
+personal data, or private source code. Wi-Fi credentials are provisioned on
+each device through its own SoftAP captive portal and stored in NVS on the
+device only. Project source code stays in private repositories; only built
+release binaries, manifests, and docs are published here.
+
+## Projects
+
+| Project | Device | Chip | Manifest | Release asset | Tag |
+|---------|--------|------|----------|---------------|-----|
+| `lamp` | 120-LED WS2812B lamp | `esp32c3` | [`ota/lamp/manifest.json`](ota/lamp/manifest.json) | `lamp.bin` | `lamp-v<version>` |
+
+## Feed layout
+
+```text
+ota/<project>/manifest.json          latest published version for a project
+Releases: <project>-v<version>       asset <project>.bin (versioned, immutable)
+```
+
+Devices poll the raw manifest for their project (no GitHub API tokens, no rate
+limit):
+
+```text
+https://raw.githubusercontent.com/wprudencio/esp32-ota-projects/main/ota/<project>/manifest.json
+```
+
+The manifest points at the tag-pinned release asset:
+
+```text
+https://github.com/wprudencio/esp32-ota-projects/releases/download/<project>-v<version>/<project>.bin
+```
+
+### Manifest fields
+
+```json
+{
+  "project": "lamp",
+  "version": "1.0.0",
+  "chip": "esp32c3",
+  "size": 1246760,
+  "sha256": "<64 hex chars>",
+  "url": "https://github.com/wprudencio/esp32-ota-projects/releases/download/lamp-v1.0.0/lamp.bin",
+  "notes": "lamp 1.0.0"
+}
+```
+
+| Field | Meaning |
+|-------|---------|
+| `project` | Project id; firmware rejects a manifest for another project |
+| `version` | `major.minor.patch`; firmware only updates to a strictly newer version |
+| `chip` | Target chip id (`esp32c3`, `esp32s3`, …); firmware rejects mismatches |
+| `size` | Binary size in bytes |
+| `sha256` | SHA-256 of the binary; firmware verifies before switching the boot slot |
+| `url` | HTTPS URL of the release asset |
+| `notes` | Short release label |
+
+## How devices update
+
+1. Device reads its project manifest over HTTPS (TLS with a root CA bundle).
+2. It checks `project`, `chip`, that `version` is newer, and that `url` is HTTPS.
+3. It downloads the binary, streams it into the inactive OTA partition, and
+   hashes it. Only when the SHA-256 matches `sha256` does it switch the boot
+   partition and restart. Any failure keeps the current firmware running.
+
+## Publishing a release
+
+Releases are produced from each project's private source repository with its
+release script (for `lamp`: `scripts/publish-ota.sh`). In short:
+
+1. Bump the firmware version in the private project and build with an OTA
+   partition layout.
+2. Create release `<project>-v<version>` here with asset `<project>.bin`.
+3. Update `ota/<project>/manifest.json` (`version`, `size`, `sha256`, `url`,
+   `notes`) and commit it to `main`.
+
+Rules for releases:
+
+- Never reuse or move a tag; publish a new version instead.
+- Never commit `*.bin` files to git — binaries live in GitHub Releases only.
+- The manifest must match the release asset exactly (`size`, `sha256`, tag).
+
+## License / use
+
+Published for over-the-air updates of my own devices; no warranty of any kind.

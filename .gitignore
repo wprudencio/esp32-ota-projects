@@ -1,0 +1,18 @@
+# Binaries live in GitHub Releases, never in git
+*.bin
+*.elf
+*.hex
+*.map
+build/
+dist/
+
+# Secrets — must never be committed to this public repo
+.env
+.env.*
+secrets.h
+*.pem
+*.key
+*.p12
+
+# macOS
+.DS_Store
