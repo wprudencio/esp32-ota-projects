@@ -68,6 +68,7 @@ https://github.com/wprudencio/esp32-ota-projects/releases/download/<project>-v<v
 | `lamp-v1.0.1` | Warm white; firmware-side download bug (`HTTP status -1` on cross-host redirect) — superseded |
 | `lamp-v1.0.2` | Fixed OTA client (manual redirect hops, size check, host allowlist), pure white |
 | `lamp-v1.0.3` | Warm white, delivered over the air |
+| `lamp-v1.0.4` | Green, delivered over the air |
 
 Tags are immutable — a bad release is fixed forward with a new version.
 
