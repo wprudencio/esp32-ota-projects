@@ -55,10 +55,21 @@ https://github.com/wprudencio/esp32-ota-projects/releases/download/<project>-v<v
 | `project` | Project id; firmware rejects a manifest for another project |
 | `version` | `major.minor.patch`; firmware only updates to a strictly newer version |
 | `chip` | Target chip id (`esp32c3`, `esp32s3`, …); firmware rejects mismatches |
-| `size` | Binary size in bytes |
-| `sha256` | SHA-256 of the binary; firmware verifies before switching the boot slot |
-| `url` | HTTPS URL of the release asset |
+| `size` | Binary size in bytes; required, must equal the response Content-Length |
+| `sha256` | SHA-256 of the binary; required, verified before switching the boot slot |
+| `url` | HTTPS URL of the release asset on `github.com` (redirects to `release-assets.githubusercontent.com`) |
 | `notes` | Short release label |
+
+## Release notes
+
+| Tag | Notes |
+|-----|-------|
+| `lamp-v1.0.0` | SoftAP Wi-Fi provisioning + OTA client (pure white lamp) |
+| `lamp-v1.0.1` | Warm white; firmware-side download bug (`HTTP status -1` on cross-host redirect) — superseded |
+| `lamp-v1.0.2` | Fixed OTA client (manual redirect hops, size check, host allowlist), pure white |
+| `lamp-v1.0.3` | Warm white, delivered over the air |
+
+Tags are immutable — a bad release is fixed forward with a new version.
 
 ## How devices update
 

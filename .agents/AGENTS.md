@@ -52,7 +52,17 @@ Source code for `lamp` lives in its private project repo, not here.
   Releases only — `.gitignore` keeps `*.bin`, `build/`, `dist/` out of git.
 - Manifest fields: `project`, `version` (major.minor.patch), `chip`, `size`,
   `sha256` (lowercase hex of the binary), `url` (https, tag-pinned release
-  asset), `notes`.
+  asset on `github.com`), `notes`. `size` and `sha256` are mandatory and are
+  enforced by the firmware (manifest size must equal the response
+  Content-Length, hash must equal the streamed binary), so never guess them —
+  always take them from the built asset.
+- GitHub answers the release asset URL with a 302 to
+  `release-assets.githubusercontent.com`; devices follow that manually. Keep
+  the manifest `url` on `https://github.com/<owner>/<repo>/releases/download/...`.
+- Tags and published assets are immutable: never move/reuse a tag and never
+  replace an asset under an existing tag. Fix forward with a new version. Known
+  history: `lamp-v1.0.1` shipped a firmware-side download bug; it stays as
+  published, fixed in `lamp-v1.0.2`/`lamp-v1.0.3`.
 - Update order: create/refresh the release + asset, then update and commit the
   manifest. The manifest must always match the published asset exactly
   (`size` and `sha256`).
