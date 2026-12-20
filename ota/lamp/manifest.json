@@ -1,9 +1,9 @@
 {
   "project": "lamp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "chip": "esp32c3",
   "size": 1246912,
-  "sha256": "461210cba2550fa7538c87c66bca8a9fbac010731d3a2aa16871e088bad8a558",
-  "url": "https://github.com/wprudencio/esp32-ota-projects/releases/download/lamp-v1.0.0/lamp.bin",
-  "notes": "lamp 1.0.0"
+  "sha256": "58d713329c47b07386055047769282c11c353b6f3e0f39510af89b83cb792924",
+  "url": "https://github.com/wprudencio/esp32-ota-projects/releases/download/lamp-v1.0.1/lamp.bin",
+  "notes": "lamp 1.0.1"
 }
