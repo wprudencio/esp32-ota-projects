@@ -1,9 +1,9 @@
 {
   "project": "esp32-radio-max98357a",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "chip": "esp32c3",
   "size": 1366800,
-  "sha256": "3f1d268036a52ea23e1f636a07b3f57290062b3df26133d9459f6f37568f7522",
-  "url": "https://github.com/wprudencio/esp32-ota-projects/releases/download/esp32-radio-max98357a-v1.0.3/esp32-radio-max98357a.bin",
-  "notes": "esp32-radio-max98357a 1.0.3"
+  "sha256": "cc2f9ef32d2de62b7f99ed5a29f2ff0d35d7f78ffadd4965c47b90f319a2c8f2",
+  "url": "https://github.com/wprudencio/esp32-ota-projects/releases/download/esp32-radio-max98357a-v1.0.4/esp32-radio-max98357a.bin",
+  "notes": "esp32-radio-max98357a 1.0.4"
 }
