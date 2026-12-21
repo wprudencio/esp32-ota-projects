@@ -41,8 +41,10 @@ Current projects:
 | project | chip | manifest | asset | tag |
 |---------|------|----------|-------|-----|
 | `lamp` | `esp32c3` | `ota/lamp/manifest.json` | `lamp.bin` | `lamp-v<version>` |
+| `esp32-radio-max98357a` | `esp32c3` | `ota/esp32-radio-max98357a/manifest.json` | `esp32-radio-max98357a.bin` | `esp32-radio-max98357a-v<version>` |
 
-Source code for `lamp` lives in its private project repo, not here.
+Source code for `lamp` and `esp32-radio-max98357a` lives in their private
+project repos, not here.
 
 ## Release rules
 

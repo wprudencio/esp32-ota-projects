@@ -15,6 +15,7 @@ release binaries, manifests, and docs are published here.
 | Project | Device | Chip | Manifest | Release asset | Tag |
 |---------|--------|------|----------|---------------|-----|
 | `lamp` | 120-LED WS2812B lamp | `esp32c3` | [`ota/lamp/manifest.json`](ota/lamp/manifest.json) | `lamp.bin` | `lamp-v<version>` |
+| `esp32-radio-max98357a` | ESP32-C3 internet radio (MAX98357A I2S amp) | `esp32c3` | [`ota/esp32-radio-max98357a/manifest.json`](ota/esp32-radio-max98357a/manifest.json) | `esp32-radio-max98357a.bin` | `esp32-radio-max98357a-v<version>` |
 
 ## Feed layout
 
@@ -72,6 +73,7 @@ https://github.com/wprudencio/esp32-ota-projects/releases/download/<project>-v<v
 | `lamp-v1.0.5` | Very warm white (candle, RGB 255,145,60), delivered over the air |
 | `lamp-v1.0.6` | Deep warm white / amber (RGB 255,105,12), delivered over the air |
 | `lamp-v1.0.7` | Palette test: Deep Plum, Neon Green, Hot Pink, Ocean Blue (30 LEDs each), delivered over the air |
+| `esp32-radio-max98357a-v1.0.0` | ESP32-C3 radio: SoftAP Wi-Fi provisioning + OTA client; first OTA-capable release (needs one USB flash to move to the OTA partition table) |
 
 Tags are immutable — a bad release is fixed forward with a new version.
 
