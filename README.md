@@ -74,6 +74,7 @@ https://github.com/wprudencio/esp32-ota-projects/releases/download/<project>-v<v
 | `lamp-v1.0.6` | Deep warm white / amber (RGB 255,105,12), delivered over the air |
 | `lamp-v1.0.7` | Palette test: Deep Plum, Neon Green, Hot Pink, Ocean Blue (30 LEDs each), delivered over the air |
 | `lamp-v1.1.0` | Wish Devices agent/MCP control: effects (solid/palette/rainbow/chase/breathe/fire/sparkle), color, brightness, speed, identify/reboot, token provisioning via Lamp-Setup portal; default look unchanged |
+| `lamp-v1.1.1` | Fix Wish poll payload (data serialization) and use a fresh TLS client per poll; lamp stays online and controllable |
 | `esp32-radio-max98357a-v1.0.0` | ESP32-C3 radio: SoftAP Wi-Fi provisioning + OTA client; first OTA-capable release (needs one USB flash to move to the OTA partition table) |
 
 Tags are immutable — a bad release is fixed forward with a new version.
